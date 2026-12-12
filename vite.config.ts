@@ -3,7 +3,7 @@ import solidPlugin from '@solidjs/vite-plugin';
 import { VitePWA } from 'vite-plugin-pwa';
 
 export default defineConfig({
-  base: '/knitin/',
+  base: '/',
   plugins: [
     solidPlugin(),
     VitePWA({
@@ -14,8 +14,8 @@ export default defineConfig({
         short_name: 'knitin',
         description:
           'Offline-first knitting and crochet row, repeat, and colorwork chart tracker.',
-        start_url: '/knitin/',
-        scope: '/knitin/',
+        start_url: '/',
+        scope: '/',
         display: 'standalone',
         background_color: '#0d0f12',
         theme_color: '#0d0f12',
