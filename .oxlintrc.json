@@ -7,6 +7,7 @@
     }
   },
   "rules": {
+    "no-unassigned-vars": "off",
     "solid/jsx-no-duplicate-props": "error",
     "solid/jsx-no-undef": "error",
     "solid/jsx-uses-vars": "error",

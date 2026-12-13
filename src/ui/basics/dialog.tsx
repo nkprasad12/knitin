@@ -1,41 +1,47 @@
-// import { JSX } from '@solidjs/web/jsx-runtime';
-// import { createEffect } from 'solid-js';
+import { JSX } from '@solidjs/web/jsx-runtime';
+import styles from './dialog.module.css';
+import { createEffect } from 'solid-js';
 
-// export interface DialogProps {
-//   id?: string;
-//   open: boolean;
-//   onClose: () => void;
-//   children: JSX.Element;
-// }
+export interface DialogProps {
+  id?: string;
+  open: boolean;
+  onClose: () => void;
+  children: JSX.Element;
+}
 
-// export function Dialog(props: DialogProps) {
-//   let ref!: HTMLDialogElement;
+export function Dialog(props: DialogProps) {
+  let ref!: HTMLDialogElement;
+  let pointerDownOnBackdrop = false;
 
-//   createEffect(
-//     () => props.open,
-//     () => {
-//       if (props.open === ref.open) return;
-//       if (props.open) {
-//         ref.showModal();
-//       } else {
-//         ref.close();
-//       }
-//     },
-//   );
+  createEffect(
+    () => props.open,
+    (isOpen) => {
+      if (isOpen === ref.open) return;
+      if (isOpen) {
+        ref.showModal();
+      } else {
+        ref.close();
+      }
+    },
+  );
 
-//   return (
-//     <dialog
-//       id={props.id}
-//       ref={ref}
-//       open={props.open}
-//       onClose={props.onClose}
-//       onClick={(e) => {
-//         if (e.target === ref) {
-//           props.onClose();
-//         }
-//       }}
-//     >
-//       {props.children}
-//     </dialog>
-//   );
-// }
+  return (
+    <dialog
+      id={props.id}
+      ref={ref}
+      class={styles.dialog}
+      onClose={() => props.onClose()}
+      onPointerDown={(e) => {
+        pointerDownOnBackdrop = e.target === ref;
+      }}
+      onClick={(e) => {
+        if (pointerDownOnBackdrop && e.target === ref) {
+          ref.close();
+        }
+        pointerDownOnBackdrop = false;
+      }}
+    >
+      <div style={{ padding: '1em' }}>{props.children}</div>
+    </dialog>
+  );
+}

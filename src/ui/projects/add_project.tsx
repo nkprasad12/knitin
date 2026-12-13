@@ -1,6 +1,9 @@
+import { Dialog } from '../basics/dialog';
 import { Project } from './project_view';
 
 interface AddProjectDialogProps {
+  open: boolean;
+  setOpen: (open: boolean) => void;
   onSubmit: (data: Project) => void;
 }
 
@@ -16,11 +19,11 @@ export function AddProjectDialog(props: AddProjectDialogProps) {
     };
     props.onSubmit(data);
     form.reset();
-    (document.getElementById('add-project-dialog') as HTMLDialogElement).close();
+    props.setOpen(false);
   }
 
   return (
-    <dialog id="add-project-dialog">
+    <Dialog open={props.open} onClose={() => props.setOpen(false)}>
       <h2>Add New Project</h2>
       <form onSubmit={handleSubmit}>
         <label for="projectName">Project Name:</label>
@@ -29,6 +32,6 @@ export function AddProjectDialog(props: AddProjectDialogProps) {
         <textarea id="projectDescription" name="projectDescription" />
         <button type="submit">Add Project</button>
       </form>
-    </dialog>
+    </Dialog>
   );
 }
