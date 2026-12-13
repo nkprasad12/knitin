@@ -19,11 +19,11 @@ export const SAMPLE_PROJECTS: Project[] = [
   },
 ];
 
-export function ProjectView({ project }: { project: Project }) {
+export function ProjectView(props: { project: Project }) {
   return (
     <div class={styles.project}>
-      <h2>{project.name}</h2>
-      {project.description && <p>{project.description}</p>}
+      <h2>{props.project.name}</h2>
+      {props.project.description && <p>{props.project.description}</p>}
     </div>
   );
 }

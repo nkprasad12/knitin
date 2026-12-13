@@ -4,7 +4,7 @@ interface AddProjectDialogProps {
   onSubmit: (data: Project) => void;
 }
 
-export function AddProjectDialog({ onSubmit }: AddProjectDialogProps) {
+export function AddProjectDialog(props: AddProjectDialogProps) {
   function handleSubmit(event: Event) {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
@@ -14,7 +14,7 @@ export function AddProjectDialog({ onSubmit }: AddProjectDialogProps) {
       name: formData.get('projectName') as string,
       description: formData.get('projectDescription') as string,
     };
-    onSubmit(data);
+    props.onSubmit(data);
     form.reset();
     (document.getElementById('add-project-dialog') as HTMLDialogElement).close();
   }
@@ -26,7 +26,7 @@ export function AddProjectDialog({ onSubmit }: AddProjectDialogProps) {
         <label for="projectName">Project Name:</label>
         <input type="text" id="projectName" name="projectName" required />
         <label for="projectDescription">Project Description:</label>
-        <textarea id="projectDescription" name="projectDescription"></textarea>
+        <textarea id="projectDescription" name="projectDescription" />
         <button type="submit">Add Project</button>
       </form>
     </dialog>

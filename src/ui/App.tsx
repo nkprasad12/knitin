@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js';
+import { createSignal, For } from 'solid-js';
 import styles from './App.module.css';
 import { AddProjectDialog } from './projects/add_project';
 import { Project, ProjectView } from './projects/project_view';
@@ -23,9 +23,7 @@ export function App() {
         </button>
       </div>
       <div class={styles.projects}>
-        {projects().map((project) => (
-          <ProjectView project={project} />
-        ))}
+        <For each={projects()}>{(project) => <ProjectView project={project} />}</For>
       </div>
     </main>
   );
