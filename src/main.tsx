@@ -1,6 +1,6 @@
 import { render } from '@solidjs/web';
 import { registerSW } from 'virtual:pwa-register';
-import { App } from './App.tsx';
+import { App } from './ui/App.tsx';
 
 registerSW({ immediate: true });
 
