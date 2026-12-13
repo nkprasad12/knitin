@@ -12,14 +12,13 @@ export function AddProjectDialog(props: AddProjectDialogProps) {
     event.preventDefault();
     const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
-    const data: Project = {
-      id: Date.now().toString() + Math.random().toString(36).substring(2, 15),
-      name: formData.get('projectName') as string,
-      description: formData.get('projectDescription') as string,
-    };
-    props.onSubmit(data);
+    const id = Date.now().toString() + Math.random().toString(36).substring(2, 15);
+    const name = formData.get('projectName') as string;
+    const pattern = formData.get('picker') as File;
+    const data: Project = { id, name, pattern };
     form.reset();
     props.setOpen(false);
+    props.onSubmit(data);
   }
 
   return (
@@ -28,8 +27,7 @@ export function AddProjectDialog(props: AddProjectDialogProps) {
       <form onSubmit={handleSubmit}>
         <label for="projectName">Project Name:</label>
         <input type="text" id="projectName" name="projectName" required />
-        <label for="projectDescription">Project Description:</label>
-        <textarea id="projectDescription" name="projectDescription" />
+        <input type="file" id="picker" name="picker" accept=".pdf,image/*" required />
         <button type="submit">Add Project</button>
       </form>
     </Dialog>
