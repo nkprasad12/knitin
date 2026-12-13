@@ -6,7 +6,6 @@
 .page {
   min-height: 100dvh;
   display: grid;
-  place-items: center;
   background: #0d0f12;
   color: #f3f5f8;
   font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI',
