@@ -12,8 +12,7 @@ export default defineConfig({
       manifest: {
         name: 'knitin',
         short_name: 'knitin',
-        description:
-          'Offline-first knitting and crochet row, repeat, and colorwork chart tracker.',
+        description: 'Offline-first knitting and crochet row, repeat, and colorwork chart tracker.',
         start_url: '/',
         scope: '/',
         display: 'standalone',

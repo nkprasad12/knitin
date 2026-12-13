@@ -8,8 +8,7 @@
   display: grid;
   background: #0d0f12;
   color: #f3f5f8;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI',
-    Roboto, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
   text-align: center;
   padding: 24px;
 }

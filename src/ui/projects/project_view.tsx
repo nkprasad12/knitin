@@ -17,7 +17,7 @@ export const SAMPLE_PROJECTS: Project[] = [
     name: 'Project 2',
     description: 'Description for Project 2',
   },
-]
+];
 
 export function ProjectView({ project }: { project: Project }) {
   return (
