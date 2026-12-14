@@ -1,6 +1,6 @@
-import { useContext } from 'solid-js';
-import { AppContext } from '../root/root_context';
+import { useNavigate } from '@solidjs/router';
 import styles from './project.module.css';
+import { Router } from '../router/router';
 
 export interface Project {
   id: string;
@@ -9,10 +9,9 @@ export interface Project {
 }
 
 export function ProjectView(props: { project: Project }) {
-  const common = useContext(AppContext);
-
+  const navigate = useNavigate();
   return (
-    <div class={styles.project} onClick={() => common.setSelectedProject(props.project)}>
+    <div class={styles.project} onClick={() => navigate(Router.paths.project(props.project.id))}>
       <h2>{props.project.name}</h2>
       <div>{props.project.pattern.name}</div>
     </div>

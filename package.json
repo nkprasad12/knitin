@@ -16,6 +16,7 @@
     "format:check": "oxfmt --check"
   },
   "dependencies": {
+    "@solidjs/router": "^2.0.1",
     "@solidjs/web": "^2.0.5",
     "aws4fetch": "^1.0.20",
     "idb": "^8.0.4",

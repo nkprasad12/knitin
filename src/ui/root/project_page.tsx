@@ -1,9 +1,18 @@
 import styles from './root.module.css';
 import { createMemo, Loading, Show } from 'solid-js';
 import { restoreProject } from '../storage/project_storage';
+import { Project } from '../projects/project_view';
+import { RouteProps } from '@solidjs/router';
 
-export function ProjectPage(props: { params: { id: string } }) {
-  const project = createMemo(() => restoreProject(props.params.id));
+function getProject(id: string | undefined): Promise<Project | undefined> {
+  if (id === undefined) {
+    return Promise.resolve(undefined);
+  }
+  return restoreProject(id);
+}
+
+export function ProjectPage(props: RouteProps<{ id: string }>) {
+  const project = createMemo(() => getProject(props.params.id));
 
   return (
     <div class={styles.project}>
