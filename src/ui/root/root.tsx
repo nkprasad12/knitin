@@ -1,8 +1,9 @@
-import { createSignal, createStore, For, refresh, Refreshable } from 'solid-js';
-import styles from './App.module.css';
-import { AddProjectDialog } from './projects/add_project';
-import { Project, ProjectView } from './projects/project_view';
-import { saveProject, listProjects } from './storage/project_storage';
+import { createSignal, createStore, For, refresh, Refreshable, Show, useContext } from 'solid-js';
+import styles from './root.module.css';
+import { AddProjectDialog } from '../projects/add_project';
+import { Project, ProjectView } from '../projects/project_view';
+import { saveProject, listProjects } from '../storage/project_storage';
+import { AppContext } from './root_context';
 
 function AddNewProject(props: { projects: Refreshable<Project[]> }) {
   const [isAddProjectDialogOpen, setIsAddProjectDialogOpen] = createSignal(false);
@@ -48,11 +49,35 @@ function LandingPage() {
   );
 }
 
-export function App() {
+function ProjectPage(props: { project: Project }) {
   return (
-    <div class={styles.page}>
-      <Header />
-      <LandingPage />
+    <div class={styles.project}>
+      <h2>{props.project.name}</h2>
+      <div>{props.project.pattern.name}</div>
+      <iframe src={URL.createObjectURL(props.project.pattern)} />
     </div>
+  );
+}
+
+function MainContent() {
+  const common = useContext(AppContext);
+
+  return (
+    <Show when={common.selectedProject()} fallback={<LandingPage />}>
+      {(project) => <ProjectPage project={project()} />}
+    </Show>
+  );
+}
+
+export function App() {
+  const [selectedProject, setSelectedProject] = createSignal<Project | null>(null);
+
+  return (
+    <AppContext value={{ selectedProject, setSelectedProject }}>
+      <div class={styles.page}>
+        <Header />
+        <MainContent />
+      </div>
+    </AppContext>
   );
 }

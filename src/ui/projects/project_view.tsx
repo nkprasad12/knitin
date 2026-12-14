@@ -1,3 +1,5 @@
+import { useContext } from 'solid-js';
+import { AppContext } from '../root/root_context';
 import styles from './project.module.css';
 
 export interface Project {
@@ -7,10 +9,12 @@ export interface Project {
 }
 
 export function ProjectView(props: { project: Project }) {
+  const common = useContext(AppContext);
+
   return (
-    <div class={styles.project}>
+    <div class={styles.project} onClick={() => common.setSelectedProject(props.project)}>
       <h2>{props.project.name}</h2>
-      <iframe src={URL.createObjectURL(props.project.pattern)} />
+      <div>{props.project.pattern.name}</div>
     </div>
   );
 }
