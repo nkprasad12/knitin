@@ -1,5 +1,13 @@
 .project {
-  outline: 1px solid #9aa6ba;
+  outline: 1px solid #80207099;
   border-radius: 8px;
-  padding: 16px;
+  padding: 8px;
+  margin: 16px;
+  background-color: #80207021;
+}
+
+h2 {
+  margin: 0;
+  color: #e6a15c;
+  font-size: 1.25rem;
 }

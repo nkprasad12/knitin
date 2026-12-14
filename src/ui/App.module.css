@@ -4,7 +4,6 @@
 }
 
 .page {
-  min-height: 100dvh;
   display: grid;
   background: #0d0f12;
   color: #f3f5f8;

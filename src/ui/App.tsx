@@ -7,7 +7,7 @@ import { saveProject, listProjects } from './storage/project_storage';
 function AddNewProject(props: { projects: Refreshable<Project[]> }) {
   const [isAddProjectDialogOpen, setIsAddProjectDialogOpen] = createSignal(false);
   return (
-    <div>
+    <span>
       <AddProjectDialog
         open={isAddProjectDialogOpen()}
         setOpen={setIsAddProjectDialogOpen}
@@ -16,7 +16,7 @@ function AddNewProject(props: { projects: Refreshable<Project[]> }) {
       <button class={styles.addButton} onClick={() => setIsAddProjectDialogOpen(true)}>
         Add Project
       </button>
-    </div>
+    </span>
   );
 }
 
@@ -35,23 +35,24 @@ function LandingPage() {
   const [projects] = createStore(async () => listProjects(), [] as Project[]);
 
   return (
-    <>
+    <main>
       <div>
-        <p class={styles.subtitle}>Greetings!</p>
-        <AddNewProject projects={projects} />
+        <p class={styles.subtitle}>
+          Greetings! <AddNewProject projects={projects} />
+        </p>
       </div>
       <div class={styles.projects}>
         <For each={projects}>{(project) => <ProjectView project={project} />}</For>
       </div>
-    </>
+    </main>
   );
 }
 
 export function App() {
   return (
-    <main class={styles.page}>
+    <div class={styles.page}>
       <Header />
       <LandingPage />
-    </main>
+    </div>
   );
 }
