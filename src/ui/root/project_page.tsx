@@ -1,12 +1,23 @@
 import styles from './root.module.css';
-import { Project } from '../projects/project_view';
+import { createMemo, Loading, Show } from 'solid-js';
+import { restoreProject } from '../storage/project_storage';
 
-export function ProjectPage(props: { project: Project }) {
+export function ProjectPage(props: { params: { id: string } }) {
+  const project = createMemo(() => restoreProject(props.params.id));
+
   return (
     <div class={styles.project}>
-      <h2>{props.project.name}</h2>
-      <div>{props.project.pattern.name}</div>
-      <iframe src={URL.createObjectURL(props.project.pattern)} />
+      <Loading fallback={<span>Loading project...</span>}>
+        <Show when={project()} fallback={<span>Project not found</span>}>
+          {(currentProject) => (
+            <>
+              <h2>{currentProject().name}</h2>
+              <div>{currentProject().pattern.name}</div>
+              <iframe src={URL.createObjectURL(currentProject().pattern)} />
+            </>
+          )}
+        </Show>
+      </Loading>
     </div>
   );
 }

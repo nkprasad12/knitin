@@ -11,7 +11,7 @@ function MainContent() {
 
   return (
     <Show when={common.selectedProject()} fallback={<LandingPage />}>
-      {(project) => <ProjectPage project={project()} />}
+      {(project) => <ProjectPage params={{ id: project().id }} />}
     </Show>
   );
 }
