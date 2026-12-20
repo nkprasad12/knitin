@@ -13,7 +13,7 @@ function getProject(id: string | undefined): Promise<Project | undefined> {
 
 export function ProjectPage(props: RouteProps<{ id: string }>) {
   const project = createMemo(() => getProject(props.params.id));
-  const [rowCount, setRowCount] = createSignal(0);
+  const [rowCount, setRowCount] = createSignal(1);
 
   return (
     <div class={styles.project}>
@@ -24,8 +24,9 @@ export function ProjectPage(props: RouteProps<{ id: string }>) {
               <h2>{currentProject().name}</h2>
               <div>{currentProject().pattern.name}</div>
               <iframe src={URL.createObjectURL(currentProject().pattern)} />
-              <div onClick={() => setRowCount(rowCount() + 1)}>Row count: {rowCount()}</div>
-
+              <div class={styles.rowCount} onClick={() => setRowCount(rowCount() + 1)}>
+                Row {rowCount()}
+              </div>
             </>
           )}
         </Show>
