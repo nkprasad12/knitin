@@ -1,7 +1,7 @@
-import { createMemo, Loading, refresh, Show } from 'solid-js';
-import { getProjectDetails, restoreProject, setProjectDetails } from '../storage/project_storage';
-import { Project, ProjectDetails } from '../common_types';
-import { RouteProps } from '@solidjs/router';
+import { createMemo, Loading, refresh, Show } from "solid-js";
+import { getProjectDetails, restoreProject, setProjectDetails } from "../storage/project_storage";
+import { Project, ProjectDetails } from "../common_types";
+import { RouteProps } from "@solidjs/router";
 
 function getProject(id: string | undefined): Promise<Project | undefined> {
   if (id === undefined) {

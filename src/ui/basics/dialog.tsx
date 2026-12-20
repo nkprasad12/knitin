@@ -1,5 +1,5 @@
-import { JSX } from '@solidjs/web/jsx-runtime';
-import { createEffect } from 'solid-js';
+import { JSX } from "@solidjs/web/jsx-runtime";
+import { createEffect } from "solid-js";
 
 export interface DialogProps {
   id?: string;
@@ -40,7 +40,7 @@ export function Dialog(props: DialogProps) {
         pointerDownOnBackdrop = false;
       }}
     >
-      <div style={{ padding: '1em' }}>{props.children}</div>
+      <div style={{ padding: "1em" }}>{props.children}</div>
     </dialog>
   );
 }

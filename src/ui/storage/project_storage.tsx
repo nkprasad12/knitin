@@ -1,9 +1,9 @@
-import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { Project, ProjectDetails } from '../common_types';
+import { openDB, type DBSchema, type IDBPDatabase } from "idb";
+import type { Project, ProjectDetails } from "../common_types";
 
-const DB_NAME = 'knitin_v1';
-const PROJECTS_STORE_NAME = 'projectsV1';
-const PROJECT_DETAILS_STORE_NAME = 'projectDetailsV1';
+const DB_NAME = "knitin_v1";
+const PROJECTS_STORE_NAME = "projectsV1";
+const PROJECT_DETAILS_STORE_NAME = "projectDetailsV1";
 const MAX_ATTEMPTS = 3;
 
 interface ProjectsV1Db extends DBSchema {

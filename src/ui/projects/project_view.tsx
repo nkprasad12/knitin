@@ -1,6 +1,6 @@
-import { useNavigate } from '@solidjs/router';
-import { Router } from '../router/router';
-import { Project } from '../common_types';
+import { useNavigate } from "@solidjs/router";
+import { Router } from "../router/router";
+import { Project } from "../common_types";
 
 export function ProjectView(props: { project: Project }) {
   const navigate = useNavigate();

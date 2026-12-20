@@ -1,35 +1,35 @@
-import { defineConfig } from 'vite';
-import solidPlugin from '@solidjs/vite-plugin';
-import { VitePWA } from 'vite-plugin-pwa';
+import { defineConfig } from "vite";
+import solidPlugin from "@solidjs/vite-plugin";
+import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
-  base: '/',
+  base: "/",
   plugins: [
     solidPlugin(),
     VitePWA({
-      registerType: 'autoUpdate',
-      includeAssets: ['icon.svg'],
+      registerType: "autoUpdate",
+      includeAssets: ["icon.svg"],
       manifest: {
-        name: 'knitin',
-        short_name: 'knitin',
-        description: 'Offline-first knitting and crochet row, repeat, and colorwork chart tracker.',
-        start_url: '/',
-        scope: '/',
-        display: 'standalone',
-        background_color: '#0d0f12',
-        theme_color: '#0d0f12',
+        name: "knitin",
+        short_name: "knitin",
+        description: "Offline-first knitting and crochet row, repeat, and colorwork chart tracker.",
+        start_url: "/",
+        scope: "/",
+        display: "standalone",
+        background_color: "#0d0f12",
+        theme_color: "#0d0f12",
         icons: [
           {
-            src: 'icon.svg',
-            sizes: 'any',
-            type: 'image/svg+xml',
-            purpose: 'any maskable',
+            src: "icon.svg",
+            sizes: "any",
+            type: "image/svg+xml",
+            purpose: "any maskable",
           },
         ],
       },
       workbox: {
         // Include .mjs/.wasm so the pdf.js worker asset is precached for offline iOS boot.
-        globPatterns: ['**/*.{js,mjs,css,html,svg,wasm}'],
+        globPatterns: ["**/*.{js,mjs,css,html,svg,wasm}"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         clientsClaim: true,
@@ -38,6 +38,6 @@ export default defineConfig({
     }),
   ],
   worker: {
-    format: 'es',
+    format: "es",
   },
 });

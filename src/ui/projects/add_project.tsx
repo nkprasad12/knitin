@@ -1,5 +1,5 @@
-import { Dialog } from '../basics/dialog';
-import { Project } from '../common_types';
+import { Dialog } from "../basics/dialog";
+import { Project } from "../common_types";
 
 interface AddProjectDialogProps {
   open: boolean;
@@ -13,8 +13,8 @@ export function AddProjectDialog(props: AddProjectDialogProps) {
     const form = event.target as HTMLFormElement;
     const formData = new FormData(form);
     const id = Date.now().toString() + Math.random().toString(36).substring(2, 15);
-    const name = formData.get('projectName') as string;
-    const pattern = formData.get('picker') as File;
+    const name = formData.get("projectName") as string;
+    const pattern = formData.get("picker") as File;
     const data: Project = { id, name, pattern };
     form.reset();
     props.setOpen(false);
