@@ -1,18 +1,16 @@
-:global(body) {
+body {
   margin: 0;
-  background: #0d0f12;
+  background: #f1d1ff;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
 }
 
 .page {
   display: grid;
-  background: #0d0f12;
-  color: #f3f5f8;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, sans-serif;
   text-align: center;
-  padding: 24px;
+  padding: 12px;
 }
 
-.title {
+.headerBar {
   margin: 0 0 8px;
   color: #e6a15c;
   font-size: 2rem;
@@ -20,7 +18,7 @@
 
 .subtitle {
   margin: 0;
-  color: #9aa6ba;
+  color: #27549c;
 }
 
 .headerIcon {
@@ -38,4 +36,20 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.project {
+  outline: 1px solid #80207099;
+  border-radius: 8px;
+  background-color: #80207021;
+}
+
+h2 {
+  margin: 0;
+  color: #e6a15c;
+  font-size: 1.25rem;
+}
+
+.dialog {
+  padding: 0;
 }

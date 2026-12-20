@@ -1,4 +1,3 @@
-import styles from './root.module.css';
 import { createMemo, createSignal, Loading, Show } from 'solid-js';
 import { restoreProject } from '../storage/project_storage';
 import { Project } from '../projects/project_view';
@@ -16,7 +15,7 @@ export function ProjectPage(props: RouteProps<{ id: string }>) {
   const [rowCount, setRowCount] = createSignal(1);
 
   return (
-    <div class={styles.project}>
+    <div class="project">
       <Loading fallback={<span>Loading project...</span>}>
         <Show when={project()} fallback={<span>Project not found</span>}>
           {(currentProject) => (
@@ -24,7 +23,7 @@ export function ProjectPage(props: RouteProps<{ id: string }>) {
               <h2>{currentProject().name}</h2>
               <div>{currentProject().pattern.name}</div>
               <iframe src={URL.createObjectURL(currentProject().pattern)} />
-              <div class={styles.rowCount} onClick={() => setRowCount(rowCount() + 1)}>
+              <div class="rowCount" onClick={() => setRowCount(rowCount() + 1)}>
                 Row {rowCount()}
               </div>
             </>

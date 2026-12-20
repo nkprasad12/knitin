@@ -1,5 +1,4 @@
 import { JSX } from '@solidjs/web/jsx-runtime';
-import styles from './dialog.module.css';
 import { createEffect } from 'solid-js';
 
 export interface DialogProps {
@@ -29,7 +28,7 @@ export function Dialog(props: DialogProps) {
     <dialog
       id={props.id}
       ref={ref}
-      class={styles.dialog}
+      class="dialog"
       onClose={() => props.onClose()}
       onPointerDown={(e) => {
         pointerDownOnBackdrop = e.target === ref;
