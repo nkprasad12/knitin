@@ -23,13 +23,13 @@ export function LandingPage() {
   const [projects] = createStore(async () => listProjects(), [] as Project[]);
 
   return (
-    <main>
+    <main class="landing">
       <div>
         <p class="subtitle">
           Greetings! <AddNewProject projects={projects} />
         </p>
       </div>
-      <div class="projects">
+      <div>
         <For each={projects}>{(project) => <ProjectView project={project} />}</For>
       </div>
     </main>

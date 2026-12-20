@@ -15,7 +15,7 @@ export function ProjectPage(props: RouteProps<{ id: string }>) {
   const [rowCount, setRowCount] = createSignal(1);
 
   return (
-    <div class="project">
+    <div class="projectPage">
       <Loading fallback={<span>Loading project...</span>}>
         <Show when={project()} fallback={<span>Project not found</span>}>
           {(currentProject) => (
