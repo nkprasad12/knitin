@@ -1,5 +1,5 @@
 import { Dialog } from '../basics/dialog';
-import { Project } from './project_view';
+import { Project } from '../common_types';
 
 interface AddProjectDialogProps {
   open: boolean;
