@@ -55,14 +55,36 @@ h2 {
 }
 
 /* Project page styles */
-.projectPage .rowCount {
-  background-color: #38068a38;
+.projectPage .projectTitle {
+  margin: 8px;
+}
+
+.projectPage .projectPageContent {
   width: 100%;
+}
+
+.projectPage .pdfName {
+  color: #9aa6ba;
+  font-size: 0.9rem;
+}
+
+.projectPage iframe {
+  width: 100%;
+  height: 73vh;
+  border: none;
+}
+
+.projectPage .rowCount {
+  outline: 1px solid #80207038;
+  background-color: #d5bcff38;
   height: 25vh;
   border-radius: 8px;
+  user-select: none;
+  -webkit-user-select: none;
   color: #e6a15c;
   font-size: 2rem;
   display: flex;
   align-items: center;
   justify-content: center;
+  margin: 8px;
 }

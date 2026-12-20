@@ -20,11 +20,14 @@ export function ProjectPage(props: RouteProps<{ id: string }>) {
         <Show when={project()} fallback={<span>Project not found</span>}>
           {(currentProject) => (
             <>
-              <h2>{currentProject().name}</h2>
-              <div>{currentProject().pattern.name}</div>
-              <iframe src={URL.createObjectURL(currentProject().pattern)} />
-              <div class="rowCount" onClick={() => setRowCount(rowCount() + 1)}>
-                Row {rowCount()}
+              <h2 class="projectTitle">
+                {currentProject().name} <span class="pdfName">{currentProject().pattern.name}</span>
+              </h2>
+              <div class="projectPageContent">
+                <div class="rowCount" onClick={() => setRowCount(rowCount() + 1)}>
+                  Row {rowCount()}
+                </div>
+                <iframe src={URL.createObjectURL(currentProject().pattern)} />
               </div>
             </>
           )}
