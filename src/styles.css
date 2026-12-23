@@ -28,6 +28,9 @@ h2 {
   font-size: 2rem;
   background-color: #e5b4fa;
   padding: 8px;
+  padding-top: calc(8px + env(safe-area-inset-top));
+  padding-left: calc(8px + env(safe-area-inset-left));
+  padding-right: calc(8px + env(safe-area-inset-right));
   display: flex;
   align-items: center;
   justify-content: center;
