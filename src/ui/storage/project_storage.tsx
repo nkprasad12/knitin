@@ -1,5 +1,5 @@
 import { openDB, type DBSchema, type IDBPDatabase } from 'idb';
-import type { Project, ProjectDetails } from '../common_types';
+import { defaultProjectDetails, type Project, type ProjectDetails } from '../common_types';
 
 const DB_NAME = 'knitin_v1';
 const PROJECTS_STORE_NAME = 'projectsV1';
@@ -46,7 +46,18 @@ function getDb(): Promise<IDBPDatabase<ProjectsV1Db>> {
 }
 
 export async function saveProject(project: Project): Promise<void> {
-  await (await getDb()).put(PROJECTS_STORE_NAME, project, project.id);
+  const db = await getDb();
+  const tx = db.transaction([PROJECTS_STORE_NAME, PROJECT_DETAILS_STORE_NAME], 'readwrite');
+  const projects = tx.objectStore(PROJECTS_STORE_NAME);
+  const details = tx.objectStore(PROJECT_DETAILS_STORE_NAME);
+
+  const isNew = (await projects.getKey(project.id)) === undefined;
+  const promises: Promise<unknown>[] = [projects.put(project, project.id)];
+  if (isNew) {
+    promises.push(details.put(defaultProjectDetails(), project.id));
+  }
+  await Promise.all(promises);
+  await tx.done;
 }
 
 export async function restoreProject(id: string): Promise<Project | undefined> {
