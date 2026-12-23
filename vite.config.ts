@@ -8,7 +8,7 @@ export default defineConfig({
     solidPlugin(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icon.svg"],
+      includeAssets: ["icon.svg", "apple-touch-icon.png"],
       manifest: {
         name: "knitin",
         short_name: "knitin",
@@ -23,13 +23,29 @@ export default defineConfig({
             src: "icon.svg",
             sizes: "any",
             type: "image/svg+xml",
-            purpose: "any maskable",
+            purpose: "any",
+          },
+          {
+            src: "pwa-192x192.png",
+            sizes: "192x192",
+            type: "image/png",
+          },
+          {
+            src: "pwa-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+          },
+          {
+            src: "pwa-maskable-512x512.png",
+            sizes: "512x512",
+            type: "image/png",
+            purpose: "maskable",
           },
         ],
       },
       workbox: {
         // Include .mjs/.wasm so the pdf.js worker asset is precached for offline iOS boot.
-        globPatterns: ["**/*.{js,mjs,css,html,svg,wasm}"],
+        globPatterns: ["**/*.{js,mjs,css,html,svg,png,wasm}"],
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         cleanupOutdatedCaches: true,
         clientsClaim: true,
